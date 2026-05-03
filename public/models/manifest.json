@@ -1,0 +1,75 @@
+{
+  "version": 2,
+  "updated": "2026-04-27",
+  "totalSizeBytes": 3922827947,
+  "totalSizeHuman": "~3.9 GB",
+  "models": [
+    {
+      "key": "gemma-4-e2b-q4",
+      "displayName": "Gemma 4 E2B (Q4_K_M)",
+      "role": "general-llm",
+      "format": "gguf",
+      "url": "https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_M.gguf",
+      "sizeBytes": 3106735776,
+      "sizeHuman": "~3.1 GB",
+      "sha256": "ac0069ebccd39925d836f24a88c0f0c858d20578c29b21ab7cedce66ee576845",
+      "license": "Apache-2.0",
+      "attribution": "Built with Gemma",
+      "required": true,
+      "uses": ["question-generation", "writing-feedback", "speaking-rubric", "roleplay"],
+      "description_ko": "메인 LLM — 문제 생성, 자연어 피드백, 롤플레이",
+      "description_en": "Main LLM — question generation, NL feedback, roleplay"
+    },
+    {
+      "key": "ielts-essay-scorer",
+      "displayName": "IELTS Grading Regression",
+      "role": "writing-score",
+      "format": "transformers",
+      "hfRepo": "sebasgaviria79/ielts-grading-regression",
+      "url": "https://huggingface.co/sebasgaviria79/ielts-grading-regression/resolve/main/model.safetensors",
+      "sizeBytes": 328489204,
+      "sizeHuman": "~313 MB",
+      "sha256": "26465c5e2d3f8d67f792e90bd3970e3a35ef4600903abc82b229b4670f1db43a",
+      "license": "Apache-2.0",
+      "required": false,
+      "uses": ["writing-score-4dim"],
+      "description_ko": "라이팅 회귀 점수 모델 (보조). 미사용 시 휴리스틱 fallback",
+      "description_en": "Writing regression scorer (optional). Heuristic fallback when absent"
+    },
+    {
+      "key": "whisper-small",
+      "displayName": "Whisper Small (multilingual)",
+      "role": "stt",
+      "format": "ggml",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin",
+      "sizeBytes": 487601967,
+      "sizeHuman": "~488 MB",
+      "sha256": "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
+      "license": "MIT",
+      "required": true,
+      "uses": ["speaking-stt"],
+      "description_ko": "스피킹 음성 인식 — 다국어 (한국인 영어 인식 양호)",
+      "description_en": "Speaking ASR — multilingual"
+    }
+  ],
+  "fallback": {
+    "low_ram": [
+      {
+        "key": "gemma-3-270m-q4",
+        "url": "https://huggingface.co/unsloth/gemma-3-270m-it-GGUF/resolve/main/gemma-3-270m-it-Q4_K_M.gguf",
+        "sizeBytes": 270000000,
+        "sha256": "TBD",
+        "replaces": "gemma-4-e2b-q4",
+        "note": "RAM < 4GB 디바이스용 fallback"
+      },
+      {
+        "key": "whisper-tiny",
+        "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.bin",
+        "sizeBytes": 75000000,
+        "sha256": "TBD",
+        "replaces": "whisper-small",
+        "note": "저용량 STT"
+      }
+    ]
+  }
+}

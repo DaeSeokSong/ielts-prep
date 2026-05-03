@@ -1,0 +1,55 @@
+# Node
+node_modules/
+npm-debug.log*
+.npm/
+
+# Build outputs
+dist/
+dist-ssr/
+*.local
+
+# Vite / PWA
+dev-dist/
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Logs
+logs/
+*.log
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# Capacitor — keep config + native source, exclude build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/app/release/
+android/local.properties
+android/captures/
+android/key.properties
+*.keystore
+*.jks
+
+ios/build/
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
+
+# Tooling caches
+.cache/
+.parcel-cache/
+.turbo/
+
+# Misc
+*.bak
+*.old
+*.orig
